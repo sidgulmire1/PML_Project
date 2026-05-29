@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Farmer Crop Loss Early Warning System
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>
+            Farmer Crop Loss Early Warning System
+        </h1>
+
+        <form action="/predict"
+              method="POST">
+
+
+            <!-- CROP -->
+
+            <div class="form-group">
+
+                <label for="Crop">
+                    Crop
+                </label>
+
+                <input type="text"
+                       id="Crop"
+                       name="Crop"
+                       list="cropSuggestions"
+                       placeholder="Type or select crop"
+                       autocomplete="off"
+                       required>
+
+                <datalist id="cropSuggestions">
+
+                    <option value="Rice"></option>
+                    <option value="Wheat"></option>
+                    <option value="Maize"></option>
+                    <option value="Sugarcane"></option>
+                    <option value="Coconut"></option>
+                    <option value="Cotton(lint)"></option>
+                    <option value="Groundnut"></option>
+                    <option value="Soyabean"></option>
+                    <option value="Banana"></option>
+                    <option value="Onion"></option>
+                    <option value="Potato"></option>
+                    <option value="Bajra"></option>
+                    <option value="Jowar"></option>
+                    <option value="Ragi"></option>
+
+                </datalist>
+
+            </div>
+
+
+
+            <!-- YEAR + SEASON -->
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label for="Crop_Year">
+                        Crop Year
+                    </label>
+
+                    <input type="number"
+                           id="Crop_Year"
+                           name="Crop_Year"
+                           placeholder="YYYY"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="Season">
+                        Season
+                    </label>
+
+                    <select id="Season"
+                            name="Season"
+                            required>
+
+                        <option value="">
+                            Select Season
+                        </option>
+
+                        <option value="Kharif">
+                            Kharif
+                        </option>
+
+                        <option value="Rabi">
+                            Rabi
+                        </option>
+
+                        <option value="Zaid">
+                            Zaid
+                        </option>
+
+                        <option value="Whole Year">
+                            Whole Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STATE -->
+
+            <div class="form-group">
+
+                <label for="State">
+                    State
+                </label>
+
+                <input type="text"
+                       id="State"
+                       name="State"
+                       placeholder="Enter State"
+                       required>
+
+            </div>
+
+
+
+            <!-- AREA + PRODUCTION -->
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label for="Area">
+                        Area (Hectares)
+                    </label>
+
+                    <input type="number"
+                           step="any"
+                           id="Area"
+                           name="Area"
+                           placeholder="0.00"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="Production">
+                        Production (Tonnes)
+                    </label>
+
+                    <input type="number"
+                           step="any"
+                           id="Production"
+                           name="Production"
+                           placeholder="0.00"
+                           required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RAINFALL -->
+
+            <div class="form-group">
+
+                <label for="Annual_Rainfall">
+                    Annual Rainfall (mm)
+                </label>
+
+                <input type="number"
+                       step="any"
+                       id="Annual_Rainfall"
+                       name="Annual_Rainfall"
+                       placeholder="e.g. 1200"
+                       required>
+
+            </div>
+
+
+
+            <!-- FERTILIZER + PESTICIDE -->
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label for="Fertilizer">
+                        Fertilizer (kg)
+                    </label>
+
+                    <input type="number"
+                           step="any"
+                           id="Fertilizer"
+                           name="Fertilizer"
+                           placeholder="0.00"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="Pesticide">
+                        Pesticide (kg)
+                    </label>
+
+                    <input type="number"
+                           step="any"
+                           id="Pesticide"
+                           name="Pesticide"
+                           placeholder="0.00"
+                           required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                Predict Risk
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
